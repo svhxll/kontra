@@ -120,12 +120,18 @@ CODE: 26 characters, all hex, in this order:
 - PROS: 146 from gamerstats.net (CC BY 4.0, keep the credit), ropz and kyousuke from steamanalyst.com, November 2026.
   Left out because the source contradicts itself: kscerato, JT, phzy, max, alex666, eraa, rainwaker. To update, replace
   whole codes; never edit characters.
+- v0.99.44 (owner): "Aspect ratio" and "Resolution" dropdowns (Screen row in the CS2 section); they do not shape the
+  preview. CS2 share code box removed (owner: it does not work); console commands stay. Pro data is still codes.
+- v0.99.43 (owner): OLED theme (Settings; kontra-cases-theme "oled" = Dark plus black colours in the router).
+  Bot combos and Build your own combo use "bot_add <ct|t> <difficulty>" (owner), one per bot.
+  Fixed: binds keyboard cut off on phones, key labels breaking mid-word, Tierlist welcome on reload, Back adding
+  history, motion with Animations off, Shift+Tab in binds, phone Collection Book gap.
 - v0.99.42 (owner): the Home card picks only from the pro bar (kontraXH.TOP, svhxll included).
 - v0.99.36 (owner): Home card shows a random pro on the card timer. Menus on the preview
   never scroll. Search reuses the pro tiles (rebuilding them made the pink one flash).
 - v0.99.27 (owner): Command Help console rows only highlight on click: no shrink, no click ring.
 - Saved in kontra-spray-crosshair (a code; old KX1 values still load). Follow recoil also in kontra-spray-follow, screen
-  height in kontra-xh-screen (kontra-xh-ratio is no longer used). The Spray Trainer draws the crosshair but does not spread a Dynamic one or use Deployed
+  height in kontra-xh-screen, aspect ratio in kontra-xh-ratio. The Spray Trainer draws the crosshair but does not spread a Dynamic one or use Deployed
   weapon gap.
 - Settings rows: only slider rows (.xhs) have a fixed label column, so long labels don't wrap.
 - Owner: no Crosshair Image setting (it takes Roblox decal IDs).
@@ -322,16 +328,16 @@ HOVER BOXES AND FUSER (v0.52)
 
 FOR LATER (do not build or fix unless the owner asks)
 - Saved commands section in the Bind Visualizer (#cmds): hidden by CSS. Its code and saved data (savedCmds) are still there.
-- Phones: left side of large keyboards can't be scrolled to; keyboard/mouse dropdown bar becomes a blob.
-- some key labels break mid-word; browser Back after the back button returns to the last page.
-- Tierlist welcome screen returns on reload; keyboard users can't reach the back button in the Bind Visualizer.
-- "Animations: off" misses some Bind Visualizer effects; only the Tierlist has the switch.
-- Different dropdown styles; share links open /kontra/tierlist/; no Discord preview picture.
+- Share links from the Tierlist point at /kontra/tierlist/ (SITE_URL); check that is still the right address.
 - One version for the whole site: edit only the home page's #version. Leave other pages' #version empty.
 - Update it when you change something. Test, and say what you could not test.
+v0.99.45 (owner): Spray bot is always infinite spray (no Dies). iPhone gets a full-window range. Home cards equal height on
+phones. Command Help tutorial (key kontra-cmd-tour). Visit log: VISITS in the router, sheet script in visits.gs.
+v0.99.46 (owner): fuller visit log (page views, device, source, random visitor id kontra-visitor) with a Dashboard tab in the sheet.
+v0.99.47 (owner): bug report popup has a text box; it is sent to the Bugs tab of the visit sheet. Discord stays as a second way.
 -->
 <style id="kt-boot">html{background:#141622}@media(prefers-color-scheme:light){html{background:#eef0f7}}</style>
-<script>try{const t=JSON.parse(localStorage.getItem('kontra-cases-theme'));if(t=='light'||t=='dark')document.documentElement.style.background=t=='light'?'#eef0f7':'#141622'}catch(e){}</script>
+<script>try{const t=JSON.parse(localStorage.getItem('kontra-cases-theme'));if(t=='light'||t=='dark'||t=='oled')document.documentElement.style.background=t=='light'?'#eef0f7':t=='oled'?'#000':'#141622'}catch(e){}</script>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kontra Tools</title>
@@ -587,8 +593,9 @@ body.home #home{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr
 html.calm *,html.calm *::before,html.calm *::after{transition:none!important}
 body{-webkit-user-select:none;user-select:none}input,textarea{-webkit-user-select:text;user-select:text}
 .slot .gl{top:1px;right:1px}.slot .xn{right:7px;bottom:7px}
+@media(max-width:600px){body.home #home{grid-auto-rows:1fr}.card-list>:first-child{flex:1;align-content:center}.card-list>span:has(>picture,>.spraypic){display:flex;flex-direction:column;justify-content:center}}
 </style></head><body class="home">
-<p id="version">v0.99.42 · Updated <time datetime="2026-12-30T00:56:00-05:00">12/30/26 12:56 AM</time></p>
+<p id="version">v0.99.48 · Updated <time datetime="2026-12-30T18:40:00-05:00">12/30/26 6:40 PM</time></p>
 <h1><img src="data:image/webp;base64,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" alt="" width="40" height="40" id="logo"><span id="title"><span id="t1">Kontra</span> <span id="kt-name">Tools</span></span></h1>
 <p>Pick a tool.</p>
 <style>#bookpics{display:block;width:100%;max-width:280px;margin:auto}
@@ -916,8 +923,8 @@ html{scrollbar-gutter:stable}
 // Runs before anything is drawn, so the welcome screen and the list controls never flash while the page loads.
 // The welcome screen is for arriving at the site. Links inside the site end in #in, and Back/Forward skip it too.
 (()=>{const c=document.documentElement.classList,n=performance.getEntriesByType('navigation')[0],q=new URLSearchParams(location.search),h=new URLSearchParams(location.hash.slice(1));
-if(location.hash=='#in'||n&&n.type=='back_forward'){c.add('inside');if(!('onpagereveal' in window))c.add('loading')}
-if(location.hash=='#in')history.replaceState(null,'',location.pathname+location.search);
+if(location.hash=='#in'||history.state?.kin||n&&n.type=='back_forward'){c.add('inside');if(!('onpagereveal' in window))c.add('loading')}
+if(location.hash=='#in')history.replaceState({kin:1},'',location.pathname+location.search);
 if(!h.get('t')&&!['skins','stickers','badges','agents'].includes(q.get('list')))c.add('at-home')})();
 <~/script></head><body>
 <div id="splash" role="dialog" aria-label="Welcome"><div class="card"><div class="ask"><label for="name-splash">Your name</label><input id="name-splash" class="name" maxlength="32" placeholder="Optional" autocomplete="nickname"><small>Shown on your exported image.</small><button id="enter" type="button">Enter</button></div></div></div>
@@ -1124,6 +1131,7 @@ r.addEventListener('click',()=>say(armed?'Click Reset again to clear your tiers'
 
 let leaving;
 function enter(){if(leaving)return;
+history.replaceState({...history.state,kin:1},'');
 leaving=$('splash').animate([{opacity:1},{opacity:0}],{duration:250,easing:'ease-in',fill:'forwards'});leaving.onfinish=()=>$('splash').hidden=true}
 $('splash').onclick=e=>{if(!e.target.closest('.ask'))enter()};
 $('enter').onclick=enter;
@@ -1509,7 +1517,8 @@ button{cursor:pointer}
 .board{display:flex;gap:28px;width:max-content;align-items:flex-end;margin:0 auto}
 .area{position:relative}
 .key{position:absolute;padding:3px 5px;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;border-bottom-width:4px;font-size:12px;line-height:1.15;text-align:left}
-.key small{font-size:10px;max-width:100%;overflow:hidden;word-break:break-word}
+.key small{font-size:10px;max-width:100%;overflow:hidden}
+#kb .key{padding-left:3px;padding-right:3px}
 .key.bound{background:var(--c);color:#111;border-color:rgba(0,0,0,.4)}
 .key.sel{outline:3px solid #e0308c;outline-offset:1px}
 .key.down{background:#e0308c;color:#fff;transform:translateY(3px);border-bottom-width:1px}
@@ -1646,7 +1655,7 @@ h1{display:flex;align-items:center;justify-content:center;gap:10px}
 .move b{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;background:#e0308c;z-index:1}
 /* KONTRA TOOLS: basics shared with the Tierlist. Keep these last so they win. */
 #cmds{display:none!important} /* Saved commands: removed for now, see "For later" at the top of the file */
-@media(max-width:760px){html body .picks{flex-wrap:wrap;width:auto;max-width:100%}html body .panels{grid-template-columns:minmax(0,1fr)}html body #app,html body .panels>*,html body .scroll{min-width:0;max-width:100%}html body .panels>.board{overflow-x:auto;justify-content:flex-start}}
+@media(max-width:760px){html body .picks{flex-wrap:wrap;width:auto;max-width:100%}html body .panels{grid-template-columns:minmax(0,1fr)}html body #app,html body .panels>*,html body .scroll{min-width:0;max-width:100%}html body .panels>.board{overflow-x:auto;justify-content:flex-start}html body .scroll>.board{box-sizing:border-box;width:max-content;min-width:100%}}
 html:root{--bg:#eef0f7;--panel:#fff;--key:#fff;--edge:#c5c9da;--ink:#20243a;--mute:#6a7090}
 @media(prefers-color-scheme:dark){html:root{--bg:#141622;--panel:#1e2133;--key:#2d3149;--edge:#10111c;--ink:#eceefa;--mute:#9298ba}
 }
@@ -1672,6 +1681,7 @@ html body .panel,html body .board,html body #msg,html body #tour{border-radius:1
 html.at-home::view-transition-old(root){animation-name:out-right}
 html.at-home::view-transition-new(root){animation-name:in-left}
 html.calm::view-transition-group(*),html.calm::view-transition-old(*),html.calm::view-transition-new(*){animation:none!important}
+html.calm .key,html.calm .tag,html.calm button{transition:none!important}
 @keyframes out-left{to{opacity:0;translate:-40px 0}}@keyframes out-right{to{opacity:0;translate:40px 0}}
 @keyframes in-right{from{opacity:0;translate:40px 0}}@keyframes in-left{from{opacity:0;translate:-40px 0}}
 html body{padding:12px 10px 66px}
@@ -1927,8 +1937,17 @@ function render(){
   }));
   const n=Object.keys(binds).length;
   $("count").textContent="Your binds ("+n+")";
-  fit();
+  fit();fitLabels();
 }
+/* A label never breaks inside a word: it gets smaller instead. Only a single very long word still wraps. */
+function fitLabels(){
+  for(const t of document.querySelectorAll(".key small")){
+    let size=10;t.style.fontSize=t.style.overflowWrap="";
+    while(t.scrollWidth>t.clientWidth&&size>6.5){size-=.5;t.style.fontSize=size+"px"}
+    if(t.scrollWidth>t.clientWidth)t.style.overflowWrap="anywhere";
+  }
+}
+document.fonts.ready.then(fitLabels);
 function store(){
   try{localStorage.setItem("bindPlanner",JSON.stringify(binds))}
   catch(e){$("msg").textContent="Autosave is blocked here. Use Save backup to keep your binds."}
@@ -2013,8 +2032,13 @@ const show=code=>{
 const lift=code=>{els[code]?.classList.remove("down");tags[code]?.classList.remove("down")};
 const typing=e=>["INPUT","SELECT","TEXTAREA"].includes(e.target.tagName);
 let lastCode="", lastTime=0;
+let tabbing=false;
+addEventListener("pointerdown",()=>tabbing=false,true);
+const passes=e=>!locked()&&tabbing&&["Tab","Enter","Space","ShiftLeft","ShiftRight"].includes(e.code);
 addEventListener("keydown",e=>{if(document.querySelector('#kt-share[open]'))return;
   if(document.querySelector("dialog[open]"))return;
+  if(!typing(e)&&!locked()&&e.code==="Tab"&&e.shiftKey)tabbing=true;
+  if(passes(e))return;
   show(e.code);
   if(typing(e)){
     if(locked()&&(e.ctrlKey||e.metaKey||e.altKey||e.code==="Tab"||/^F\d/.test(e.code)))e.preventDefault();
@@ -2029,6 +2053,7 @@ addEventListener("keydown",e=>{if(document.querySelector('#kt-share[open]'))retu
 });
 addEventListener("keyup",e=>{if(document.querySelector('#kt-share[open]'))return;
   lift(e.code);
+  if(passes(e))return;
   if(e.code==="PrintScreen"){show(e.code);setTimeout(()=>lift(e.code),150)}
   if(!typing(e))e.preventDefault();
 });
@@ -3233,6 +3258,8 @@ canvas{display:block;width:100%;height:min(72vh,540px);touch-action:none;cursor:
 kbd{font:600 10px Outfit,sans-serif;opacity:.6;border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-left:3px}@media(pointer:coarse){kbd{display:none}}
 #info{margin:8px 0 0;min-height:2.8em}
 @media(max-width:600px){.row b{width:100%;text-align:center}}
+#stage.fake{position:fixed;inset:0;height:100dvh;z-index:300;border-radius:0}#stage.fake canvas{width:100%!important;height:100%!important}
+#unfull{display:none;position:absolute;top:calc(8px + env(safe-area-inset-top,0px));left:50%;translate:-50% 0}#stage.fake #unfull{display:block}
 </style></head><body>
 <p id="version"></p>
 <h1><img src="data:image/webp;base64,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" alt="" width="40" height="40" id="logo"><span id="title"><span id="t1">Kontra</span> <span id="kt-name">Spray Trainer</span></span></h1>
@@ -3243,14 +3270,13 @@ kbd{font:600 10px Outfit,sans-serif;opacity:.6;border:1px solid currentColor;bor
 <div class="row" id="opts">
 <span id="speedbox">Speed <span class="row" id="speeds" style="margin:0"><button data-speed="0.5">50% <kbd>5</kbd></button><button data-speed="0.75">75% <kbd>6</kbd></button><button data-speed="1">100% <kbd>7</kbd></button></span></span>
 <span id="levelbox" class="row" style="margin:0"><span class="lab">Target <kbd>G</kbd></span><button data-level="beginner">Beginner</button><button data-level="easy">Easy</button><button data-level="mid">Medium</button><button data-level="hard">Hard</button></span>
-<span id="botbox" class="row" style="margin:0"><span class="lab">Bot <kbd>B</kbd></span><button data-bot="dies">Dies</button><button data-bot="infinite">Infinite spray</button></span>
 <span id="agentbox" class="row" style="margin:0"><span class="lab">Agent</span><button data-agent="ct">CT <kbd>8</kbd></button><button data-agent="t">T <kbd>9</kbd></button><button data-agent="none">Board <kbd>0</kbd></button></span>
 <span id="setbox" class="row" style="margin:0"><span class="lab">Settings</span><button id="follow">Follow recoil <kbd>F</kbd></button>
 <label id="sensbox">Sensitivity <kbd>-</kbd><kbd>=</kbd> <input id="sens" type="range" min="0.1" max="8" step="0.01"><input id="sensout" type="number" class="name" min="0.01" max="20" step="0.01" aria-label="CS2 sensitivity" style="width:86px"></label></span>
 </div>
 <details id="xh"><summary>Crosshair</summary><div id="xh-set"></div><label>Code <input type="text" id="xh-code" spellcheck="false" maxlength="40"></label><span><button id="xh-copy">Copy code</button> <button id="xh-load">Apply code</button> <button id="xh-reset">Reset</button></span><small id="xh-msg" role="status"></small><p><a href="?app=crosshair">Crosshair Converter</a></p></details>
 <style>#xh{margin:8px auto;max-width:440px;text-align:center}#xh summary{cursor:pointer}#xh>label{display:flex;gap:8px;align-items:center;margin:8px 0}#xh input[type=text]#xh-code{flex:1;min-width:0;box-sizing:border-box;height:36px;padding:0 10px;font:inherit;color:inherit;background:var(--key);border:1px solid var(--edge);border-radius:10px}#xh>small{display:block}#xh p{margin:8px 0 0}#xh a{color:#e0308c;font-weight:600}</style>
-<div id="stage"><canvas id="c" aria-label="Practice range"></canvas><button id="fire" hidden>FIRE</button></div>
+<div id="stage"><canvas id="c" aria-label="Practice range"></canvas><button id="fire" hidden>FIRE</button><button id="unfull" type="button">Exit full screen</button></div>
 <p id="info" aria-live="polite"></p>
 </main>
 <script>
@@ -3472,7 +3498,7 @@ function hud(w,h){
 function binds(w,h){
   if(touch)return;
   const k=Math.max(.65,Math.min(1.5,h/700));x.save();x.textBaseline='middle';
-  [['LMB','Fire'],['R','Restart'],['1-4','Weapons'],['Z-V','Mode'],['5-7','Speed'],['8-0','Agent'],['G','Target size'],['B','Dies / infinite'],['F','Follow recoil'],['- =','Sensitivity'],['Esc','Free mouse']].forEach(([key,what],i,all)=>{
+  [['LMB','Fire'],['R','Restart'],['1-4','Weapons'],['Z-V','Mode'],['5-7','Speed'],['8-0','Agent'],['G','Target size'],['F','Follow recoil'],['- =','Sensitivity'],['Esc','Free mouse']].forEach(([key,what],i,all)=>{
     const y=h-(all.length-1-i)*23*k-18*k;
     x.fillStyle='rgba(0,0,0,.55)';x.beginPath();x.roundRect(12,y-9*k,36*k,18*k,4);x.fill();
     x.font=`700 ${11*k}px Outfit,sans-serif`;x.fillStyle='#fff';x.textAlign='center';x.fillText(key,12+18*k,y);
@@ -3625,7 +3651,7 @@ const DAMAGE={'AK-47':[36,.775],'Galil ACE':[30,.775],'M4A1-S':[33,.7],'M4A4':[3
 const MULT={head:4,chest:1,arm:1,stomach:1.25,leg:.75};
 /* Where the parts are on each picture, as shares of its size: [head bottom, torso left, torso right, stomach top, legs top]. */
 const BODY={ct:[.235,.3,.74,.45,.58],t:[.215,.3,.73,.45,.59]};
-let endless=get('kontra-spray-bot')==='infinite'; 
+const endless=true; 
 const dead=()=>!!(run&&run.dead&&now()-run.dead<.9);
 function bodyPart(who,ya,pi){
   if(who==='none'||!onAgent(who,ya,pi))return null;
@@ -3752,6 +3778,7 @@ addEventListener('mouseup',holdStop);addEventListener('blur',holdStop);
 c.addEventListener('pointerdown',e=>{
   if(!practising()||G().x||e.pointerType=='mouse'&&e.button)return;
   touch=e.pointerType!='mouse';$('fire').hidden=!touch;
+  if(touch&&!$('stage').requestFullscreen)fake(true);
   if(!full()){shotSound(G(),true);if(agent!=='none')onAgent(agent,0,0);
     if(!touch){holdStop();holdAt=now();holdTimer=setTimeout(()=>{holdAt=0;if(practising()&&!G().x)lockMouse().finally(zoom)},HOLD*1000);return}}
   zoom();
@@ -3785,8 +3812,7 @@ function set(){
   document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode==mode));
   document.querySelectorAll('[data-speed]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.speed===speed));
   document.querySelectorAll('[data-agent]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.agent==agent));
-  $('botbox').hidden=$('agentbox').hidden=$('levelbox').hidden=!practising()||!!g.x;
-  document.querySelectorAll('[data-bot]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.bot=='infinite')==endless));
+  $('agentbox').hidden=$('levelbox').hidden=!practising()||!!g.x;
   document.querySelectorAll('[data-level]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.level==level));
   document.querySelectorAll('[data-gun]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.gun===gun));
   $('speedbox').hidden=$('sensbox').hidden=$('setbox').hidden=!practising()||!!g.x;
@@ -3811,7 +3837,6 @@ document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.datase
 document.querySelectorAll('[data-speed]').forEach(b=>b.onclick=e=>{e.preventDefault();speed=+b.dataset.speed;put('kontra-spray-speed',speed);set()});
 document.querySelectorAll('[data-agent]').forEach(b=>b.onclick=()=>{agent=b.dataset.agent;put('kontra-spray-agent',agent);recentre(set)});
 document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{level=b.dataset.level;put('kontra-spray-level',level);stay(set)});
-document.querySelectorAll('[data-bot]').forEach(b=>b.onclick=()=>{endless=b.dataset.bot=='infinite';put('kontra-spray-bot',b.dataset.bot);stay(set)});
 const setSens=v=>{if(!(v>0))return;sens=Math.min(20,v);put('kontra-spray-sens',sens)};
 $('sens').value=$('sensout').value=sens;
 $('sens').oninput=()=>{setSens(+$('sens').value);$('sensout').value=sens};
@@ -3831,7 +3856,6 @@ addEventListener('keydown',e=>{if(document.querySelector('#kt-share[open]'))retu
 addEventListener('keydown',e=>{if(document.querySelector('#kt-share[open]'))return;
   if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||['number','text'].includes(e.target.type))return;
   if(practising()&&!full())return;
-  if(e.code=='KeyB'){if(practising()){document.querySelector(`[data-bot="${endless?'dies':'infinite'}"]`).click();info(endless?'Infinite spray':'Bot dies')}return}
   if(e.code=='KeyG'){if(practising()){const k=Object.keys(LEVELS);document.querySelector(`[data-level="${k[(k.indexOf(level)+1)%k.length]}"]`).click();info(`Target: ${NAMES[level]}`)}return}
   if(e.code=='KeyR'){if(practising())recentre(set,.7);return}
   const m=/^(?:Digit|Numpad)([1-4])$/.exec(e.code);if(!m)return;
@@ -3848,6 +3872,8 @@ $('xh-copy').onclick=()=>{const no=()=>{$('xh-code').select?.();$('xh-msg').text
   navigator.clipboard?navigator.clipboard.writeText(XH.code(xh)).then(()=>$('xh-msg').textContent='Copied.',no):no()};
 function crosshair(cx,cy){XH.draw(x,cx,cy,xh)}
 
+function fake(on){$('stage').classList.toggle('fake',on);document.documentElement.style.overflow=on?'hidden':'';box=null;if(!on){release();drag=null}}
+$('unfull').onclick=()=>fake(false);
 set();requestAnimationFrame(frame);
 })();
 <~/script></body></html></script>
@@ -4177,7 +4203,9 @@ let spin=360;$('logo').onclick=()=>{if(calm())return;$('logo').animate([{rotate:
 const cover=$('cover'),stage=$('stage'),book=$('book'),body=document.body.classList;
 let shut='front',busy=false,art;
 const off=k=>{if(two()==1)return 0;const r=stage.getBoundingClientRect();return document.documentElement.clientWidth/2-(r.left-(parseFloat(stage.style.translate)||0)+r.width*k)};
-const where=()=>off(shut=='front'?.75:.25)+'px';
+/* Phones: the closed book also moves up into the space the hidden collection list leaves, and slides back as it opens. */
+const rise=()=>{if(two()!=1)return 0;const y=parseFloat(stage.style.translate.split(' ')[1])||0;return Math.max(0,Math.round(stage.getBoundingClientRect().top-y-document.querySelector('h1').getBoundingClientRect().bottom-14))};
+const where=()=>{const up=rise();return off(shut=='front'?.75:.25)+'px'+(up?' -'+up+'px':'')};
 const move=(o,p,a,z,ms)=>{o.style[p]=z;return calm()||!o.animate?Promise.resolve():o.animate([{[p]:a},{[p]:z}],{duration:ms,easing:'cubic-bezier(.45,.05,.25,1)'}).finished};
 const mini=()=>window.kontraMini(have).el;
 function dress(){const hard=el('span',{className:'hard'}),front=shut=='front';
@@ -4687,7 +4715,7 @@ InfiniteGrenades 1	Grenades stay in your hand
 cl_grenadepreview 1	See the grenade path
 RepeatThrow	Throw your last grenade again
 ShowImpacts 1	See where bullets hit
-bot_add_difficulty hard 5	Add 5 hard bots
+bot_add ct extreme	Add an extreme bot to CT
 bot_stop 1	Freeze bots
 bot_place	Move a bot to where you look
 bot_kick all	Remove all bots
@@ -4711,23 +4739,23 @@ Noclip key (press again to stop)	bind {nc} Noclip Me
 Fly on or off	Noclip {p}
 Turn it all off	InfiniteGrenades 0; cl_grenadepreview 0; ShowClips 0; ShowBaseClips 0
 Lineup check	sv_cheats 1; InfiniteGrenades 1; cl_grenadepreview 1; ShowImpacts 1; cl_showpos 1
-Throw at targets	sv_cheats 1; InfiniteGrenades 1; bot_add_difficulty easy 5; bot_stop 1
-One bot where you look	sv_cheats 1; bot_add_difficulty easy 1; bot_stop 1; bot_place
+Throw at targets	sv_cheats 1; InfiniteGrenades 1; bot_add t easy; bot_add ct easy; bot_add t easy; bot_add ct easy; bot_add t easy; bot_stop 1
+One bot where you look	sv_cheats 1; bot_add t easy; bot_stop 1; bot_place
 Show spawns and zones	sv_cheats 1; ShowSpawns 1; ShowZones 1
 Grenade practice with fly key	sv_cheats 1; InfiniteGrenades 1; cl_grenadepreview 1; bind {nc} Noclip Me
 Throw and rethrow	sv_cheats 1; cl_grenadepreview 1; bind {rt} RepeatThrow
 Hide spawns, zones and walls	ShowSpawns 0; ShowZones 0; ShowClips 0; ShowBaseClips 0
 #Aim and movement
 Shot check	ShowImpacts 1; ShowServerShots 1
-Standing targets	bot_add_difficulty easy 5; bot_stop 1
-Hard fight	bot_stop 0; bot_add_difficulty expert 5
+Standing targets	bot_add t easy; bot_add ct easy; bot_add t easy; bot_add ct easy; bot_add t easy; bot_stop 1
+Hard fight	bot_stop 0; SetPlayerTeam {p} CT; bot_add t expert; bot_add ct expert; bot_add t expert; bot_add ct expert; bot_add t expert
 Bhop	BhopEnable {p} 0 1
 Bhop with no speed limit	BhopEnable {p} 1 1
-Runboost partner	bot_add_difficulty easy 1; bot_mimic 1
-Normal fight	bot_stop 0; bot_add_difficulty normal 5
-Easy fight	bot_stop 0; bot_add_difficulty easy 5
-Extreme fight	bot_stop 0; bot_add_difficulty extreme 5
-1v1 a hard bot	bot_kick all; bot_stop 0; bot_add_difficulty hard 1
+Runboost partner	bot_add t easy; bot_mimic 1
+Normal fight	bot_stop 0; SetPlayerTeam {p} CT; bot_add t normal; bot_add ct normal; bot_add t normal; bot_add ct normal; bot_add t normal
+Easy fight	bot_stop 0; SetPlayerTeam {p} CT; bot_add t easy; bot_add ct easy; bot_add t easy; bot_add ct easy; bot_add t easy
+Extreme fight	bot_stop 0; SetPlayerTeam {p} CT; bot_add t extreme; bot_add ct extreme; bot_add t extreme; bot_add ct extreme; bot_add t extreme
+1v1 a hard bot	bot_kick all; bot_stop 0; SetPlayerTeam {p} CT; bot_add t hard
 Shot check off	ShowImpacts 0; ShowServerShots 0
 Bhop off	BhopEnable {p} 0 0
 Turn keys	cl_yawspeed 180; bind leftarrow +left; bind rightarrow +right
@@ -4764,7 +4792,7 @@ Visible again	Invisible {p} 0
 Freeze and bring	Freeze {p} 1; TeleportTarget {p} look
 Full health	CharacterProperty {p} MaxHealth 100; CharacterProperty {p} Health 100
 Full armor	CharacterProperty {p} Armor 100
-Bot army	bot_add_difficulty extreme 10
+Bot army	bot_add t extreme; bot_add ct extreme; bot_add t extreme; bot_add ct extreme; bot_add t extreme; bot_add ct extreme; bot_add t extreme; bot_add ct extreme; bot_add t extreme; bot_add ct extreme
 Blizzard	WinterEvent blizzard
 Santa	WinterEvent santa
 Undo on a player	Freeze {p} 0; Invisible {p} 0; Noclip {p} 0; esp 0 {p}; SilentAim {p} 0; BhopEnable {p} 0 0; CharacterProperty {p} MaxHealth 100; CharacterProperty {p} Health 100
@@ -5092,10 +5120,25 @@ addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('sug').hidden)close()});
 {let back=true;$('logo').onclick=()=>{if(document.documentElement.classList.contains('calm'))return;$('logo').animate([{rotate:'0deg'},{rotate:(back?-360:360)+'deg'}],{duration:700,easing:'cubic-bezier(.3,.1,.2,1)'});back=!back}}
 const OPTS=[['Cheats','sv_cheats 1'],['Infinite grenades','InfiniteGrenades 1'],['Grenade path','cl_grenadepreview 1'],['Bullet impacts','ShowImpacts 1'],['Server hits','ShowServerShots 1'],['Spawns','ShowSpawns 1'],['See through walls','esp 1'],['Freeze bots','bot_stop 1'],['Noclip',w=>w?`Noclip ${w} 1`:'Noclip'],['Bunny hop',w=>`BhopEnable ${w||'Me'} 0 1`]];
 const on=new Set([0]);
-const build=()=>{const w=user(),out=OPTS.filter((o,i)=>on.has(i)).map(o=>typeof o[1]=='string'?o[1]:o[1](w)).filter(Boolean);if($('bot').value)out.splice(on.has(0)?1:0,0,`bot_add_difficulty ${$('bot').value} ${Math.max(1,Math.min(20,Math.floor(+$('num').value)||1))}`);$('line').textContent=out.join('; ')||'Nothing picked';$('copy').disabled=$('tokey').disabled=!out.length;};
+const build=()=>{const w=user(),out=OPTS.filter((o,i)=>on.has(i)).map(o=>typeof o[1]=='string'?o[1]:o[1](w)).filter(Boolean);if($('bot').value)out.splice(on.has(0)?1:0,0,...Array.from({length:Math.max(1,Math.min(20,Math.floor(+$('num').value)||1))},(_,i)=>`bot_add ${i%2?'ct':'t'} ${$('bot').value}`));$('line').textContent=out.join('; ')||'Nothing picked';$('copy').disabled=$('tokey').disabled=!out.length;};
 OPTS.forEach(([t],i)=>{const b=el('button',t);b.type='button';b.setAttribute('aria-pressed',on.has(i));b.onclick=()=>{on.has(i)?on.delete(i):on.add(i);b.setAttribute('aria-pressed',on.has(i));build()};$('opts').append(b)});
 for(const id of['bot','num'])$(id).oninput=build;build();$('copy').onclick=()=>copy($('line').textContent);
 $('tokey').onclick=()=>{const s={title:'my combo',line:$('line').textContent,p:null,key:'k'};fillBar(make(s),s)};
+/* Tutorial: opens on the first visit, and from the Tutorial button. */
+{const css=document.createElement('style');css.textContent='#cmdtut{position:fixed;z-index:190;left:50%;translate:-50% 0;width:min(340px,calc(100vw - 32px));padding:16px;border-radius:16px;background:var(--panel);color:var(--ink);border:2px solid #e0308c;box-shadow:0 12px 32px rgba(0,0,0,.35);text-align:center}#cmdtut p{margin:0 0 10px;color:inherit}#cmdtut button{margin:0 4px}.tut{outline:3px solid #e0308c!important;outline-offset:1px}';document.head.append(css);
+const STEPS=[['#tabs','Pick a category. Best has ready-made picks.'],['#list','Click or tap a command to put it in the command bar.'],['#in','Change it here if you need to, then press Enter to copy it.'],['#in','Open the console in Kontra, paste the command and press Enter.']];
+let box=null,at=0;
+const end=()=>{document.querySelector('.tut')?.classList.remove('tut');box?.remove();box=null;try{localStorage.setItem('kontra-cmd-tour',1)}catch(e){}};
+const step=()=>{document.querySelector('.tut')?.classList.remove('tut');const[sel,text]=STEPS[at],el=document.querySelector(sel);el.classList.add('tut');
+box.innerHTML='<p></p><button type="button">Skip</button><button type="button">'+(at<STEPS.length-1?'Next':'Done')+'</button>';box.firstChild.textContent=text;
+const r=el.getBoundingClientRect(),low=r.top+r.height/2>innerHeight/2;box.style.top=low?'90px':'auto';box.style.bottom=low?'auto':'90px';
+const[skip,next]=box.querySelectorAll('button');skip.onclick=end;next.onclick=()=>{if(++at<STEPS.length)step();else end()}};
+const start=()=>{end();at=0;box=document.createElement('div');box.id='cmdtut';box.setAttribute('role','dialog');document.body.append(box);step()};
+const b=document.createElement('button');b.type='button';b.textContent='Tutorial';b.onclick=start;document.querySelector('#tabs .row>div')?.append(b);
+addEventListener('pointerdown',e=>{if(box&&!box.contains(e.target)&&e.target!==b)end()},true);
+addEventListener('keydown',e=>{if(box&&e.key=='Escape'){e.stopPropagation();end()}},true);
+let seen=null;try{seen=localStorage.getItem('kontra-cmd-tour')}catch(e){}
+if(!seen){const wait=setInterval(()=>{let asked=1;try{asked=localStorage.getItem('kontra-asked')}catch(e){}if(asked&&!document.querySelector('dialog[open]')){clearInterval(wait);if(!box)start()}},600)}}
 <~/script></body></html></script>
 <script type="text/plain" id="app-crosshair"><!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Kontra Crosshair Converter</title><link rel="icon" href="LOGOSRC">
@@ -5137,7 +5180,8 @@ textarea{width:100%;min-width:0;height:57px;resize:none;border:1px solid var(--e
 #stretch{position:absolute;left:8px;bottom:8px;z-index:2;display:flex;align-items:center;gap:8px;height:32px;padding:0 4px 0 10px;border-radius:9px;background:var(--key);border:1px solid var(--edge);font-size:12px}
 #st{width:120px;min-width:0;accent-color:#e0308c}#stn{width:56px;height:24px;border:1px solid var(--edge);border-radius:7px;background:var(--panel);color:inherit;font:inherit;text-align:center;padding:0}
 @media(max-width:720px){#stretch{left:4px;bottom:4px;height:26px;gap:4px;padding:0 2px 0 6px;font-size:11px}#st{width:64px}#stn{width:42px;height:20px}}
-#resbox{grid-column:2/-1;justify-self:start}
+#resbox{grid-column:2/-1;justify-self:start;display:flex;gap:6px}
+html body #resbox .ktdd{margin:0;min-width:0;width:auto}html body #resbox .ktdd>button{min-width:0;width:auto;gap:8px;white-space:nowrap}html body #resbox .ktdd:last-of-type>div{left:auto;right:0}
 html body #resbox .ktdd>button{height:36px;min-height:36px}html body #resbox .ktdd>div{top:auto;bottom:calc(100% + 4px);max-height:none}html body #resbox .ktdd>div:not([hidden]){display:grid;grid-template-columns:auto auto}html body #resbox .ktdd>div button{height:30px;min-height:30px;white-space:nowrap}
 @media(max-width:720px){#view #agents button{height:30px;min-height:30px}#agents button{min-width:36px;padding:0 8px}}
 #view #prev{left:4px}#view #next{right:4px}@media(hover:hover){#view #prev:hover,#view #next:hover{scale:1.15}}#view #prev:active,#view #next:active{scale:.95}
@@ -5172,9 +5216,8 @@ html body #resbox .ktdd>button{height:36px;min-height:36px}html body #resbox .kt
 <div class="line"><b>Kontra</b><input id="code" spellcheck="false" autocomplete="off" maxlength="40" placeholder="Paste a Kontra code" aria-label="Kontra crosshair code"><button type="button" id="copy">Copy code</button></div>
 <div class="line"><button type="button" id="cs2-open" aria-expanded="false" aria-controls="cs2">Convert from/to CS2</button><button type="button" id="reset">Reset</button></div>
 <div id="cs2" hidden>
-<div class="line"><b>Screen</b><div id="resbox"><select id="screen" aria-label="Your resolution"></select></div></div>
-<div class="line"><b>CS2</b><input id="cs" spellcheck="false" autocomplete="off" placeholder="Paste a CS2 share code" aria-label="CS2 share code"><button type="button" id="copy-cs">Copy code</button></div>
-<div class="line"><span></span><textarea id="cmds" spellcheck="false" autocomplete="off" placeholder="or console commands" aria-label="CS2 console commands"></textarea><button type="button" id="copy-cmds">Copy commands</button></div>
+<div class="line"><b>Screen</b><div id="resbox"><select id="ratio" aria-label="Aspect ratio"></select><select id="screen" aria-label="Resolution"></select></div></div>
+<div class="line"><b>CS2</b><textarea id="cmds" spellcheck="false" autocomplete="off" placeholder="Paste console commands" aria-label="CS2 console commands"></textarea><button type="button" id="copy-cmds">Copy commands</button></div>
 </div>
 <p class="note credit">Also used in the <a href="?app=spray">Spray Trainer</a>. Pro codes from <a href="https://gamerstats.net/cs2/crosshairs/" target="_blank" rel="noopener">GamerStats</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>) and <a href="https://www.steamanalyst.com/guides/cs2-crosshair" target="_blank" rel="noopener">SteamAnalyst</a>, November 2026.</p>
 </div>
@@ -5189,9 +5232,14 @@ const calm=()=>document.documentElement.classList.contains('calm');
 {let back=true;const logo=$('logo');logo.onclick=()=>{if(calm())return;logo.animate([{rotate:'0deg'},{rotate:(back?-360:360)+'deg'}],{duration:700,easing:'cubic-bezier(.3,.1,.2,1)'});back=!back}}
 const SCREEN='kontra-xh-screen';
 let H=1080;try{H=+localStorage.getItem(SCREEN)||1080}catch(e){}
-/* One resolution per screen height: only the height changes the maths. */
-const SIZES=[[1280,720],[1366,768],[1280,800],[1152,864],[1600,900],[1280,960],[1280,1024],[1680,1050],[1920,1080],[1920,1200],[2560,1440],[2560,1600],[3840,2160]];
-if(!SIZES.some(x=>x[1]===H)){if(H>=480&&H<=4320){SIZES.push([Math.round(H*8/9)*2,H]);SIZES.sort((a,b)=>a[1]-b[1])}else H=1080}
+/* Aspect ratio, then its resolutions, as in CS2's video settings. Only the height changes the maths. */
+const RATIOS={'4:3':[[640,480],[800,600],[1024,768],[1152,864],[1280,960],[1400,1050],[1440,1080],[1600,1200],[1920,1440]],
+'16:9':[[1280,720],[1366,768],[1600,900],[1920,1080],[2560,1440],[3840,2160]],'16:10':[[1280,800],[1440,900],[1680,1050],[1920,1200],[2560,1600]],
+'5:4':[[1280,1024]],'3:2':[[2160,1440],[2256,1504]],'21:9':[[2560,1080],[3440,1440]],'32:9':[[3840,1080],[5120,1440]]};
+const has=r=>(RATIOS[r]||[]).some(x=>x[1]===H),near=r=>RATIOS[r].reduce((a,[,v])=>Math.abs(v-H)<Math.abs(a-H)?v:a,RATIOS[r][0][1]);
+let R='';try{R=localStorage.getItem('kontra-xh-ratio')}catch(e){}
+if(!has(R))R=['16:9','16:10','4:3','5:4','3:2'].find(has)||'16:9';
+H=near(R);
 /* Kontra's stretch slider (owner, measured from screenshots): the world gets 1/value times wider, height unchanged.
    The crosshair and HUD do not stretch. The slider stops at 0.5, 0.6 ... 1; the box takes any value to 3 decimals. */
 let ST=1,sx=1;try{const v=+localStorage.getItem('kontra-xh-stretch');if(v>=.5&&v<=1)ST=Math.round(v*1000)/1000}catch(e){}
@@ -5214,7 +5262,7 @@ let who='';const agents={};
 for(const k in window.kontraAgents){agents[k]=new Image();agents[k].onload=()=>view();agents[k].src=window.kontraAgents[k]}
 const pickers=document.querySelectorAll('[data-who]');
 pickers.forEach(b=>b.onclick=()=>{who=who===b.dataset.who?'':b.dataset.who;pickers.forEach(x=>x.setAttribute('aria-pressed',x.dataset.who===who));view()});
-const show=force=>{view();const c=csNow();put($('code'),XH.code(s),force);put($('cs'),XH.csEncode(c),force);put($('cmds'),XH.csCommands(c),force);press()};
+const show=force=>{view();const c=csNow();put($('code'),XH.code(s),force);put($('cmds'),XH.csCommands(c),force);press()};
 let sync;
 /* The Kontra side changed: rebuild the CS2 side from it. */
 const changed=()=>{src=null;picked='';XH.save(s);say(...($('cs2').hidden?[]:XH.toCs(s,H).notes));show()};
@@ -5241,10 +5289,9 @@ $('q').oninput=search;$('q').onkeydown=e=>{if(e.key==='Enter'&&found.length)pick
 
 /* CS2 to Kontra */
 const readCs=(box,shout)=>{const r=XH.csParse(box.value,csNow());if(r.c){picked='';fromCs(r.c,'Converted to Kontra.')}else if(shout&&box.value.trim())say(r.err)};
-for(const id of['cs','cmds']){const box=$(id);let dirty=false;
+for(const id of['cmds']){const box=$(id);let dirty=false;
 box.oninput=e=>{dirty=true;readCs(box,e.inputType==='insertFromPaste')};
 box.onchange=()=>{if(dirty&&!XH.csParse(box.value,csNow()).c)readCs(box,true);dirty=false}}
-$('cs').onkeydown=e=>{if(e.key==='Enter'){readCs($('cs'),true);if(XH.csParse($('cs').value,csNow()).c)$('cs').blur()}};
 /* Kontra to CS2 */
 const readCode=shout=>{const n=XH.parse($('code').value);if(n){Object.assign(s,n);sync(true);src=null;picked='';XH.save(s);say(...($('cs2').hidden?['Crosshair loaded.']:['Converted to CS2.',...XH.toCs(s,H).notes]));show()}else if(shout&&$('code').value.trim())say('That Kontra code is not valid.')};
 $('code').oninput=e=>readCode(e.inputType==='insertFromPaste');
@@ -5254,10 +5301,11 @@ $('reset').onclick=()=>{Object.assign(s,XH.DEF);sync(true);changed();show(true)}
 const copy=(box,text)=>{const no=()=>{box.value=text;box.select();say('Press Ctrl+C to copy.')};
 navigator.clipboard?navigator.clipboard.writeText(text).then(()=>say('Copied.'),no):no()};
 $('copy').onclick=()=>copy($('code'),XH.code(s));
-$('copy-cs').onclick=()=>copy($('cs'),'apply_crosshair_code '+XH.csEncode(csNow()));
 $('cs2-open').onclick=()=>{const open=$('cs2').hidden;$('cs2').hidden=!open;$('cs2-open').setAttribute('aria-expanded',open);say();fit()};
 $('copy-cmds').onclick=()=>copy($('cmds'),XH.csCommands(csNow()));
-$('screen').append(...SIZES.map(([w,h])=>new Option(w+'×'+h,h)));$('screen').value=H;
+const fill=()=>{$('screen').replaceChildren(...RATIOS[R].map(([w,h])=>new Option(w+'×'+h,h)));$('screen').value=H};
+$('ratio').append(...Object.keys(RATIOS).map(r=>new Option(r)));$('ratio').value=R;fill();
+$('ratio').onchange=()=>{R=$('ratio').value;try{localStorage.setItem('kontra-xh-ratio',R)}catch(e){}H=near(R);fill();$('screen').oninput()};
 $('screen').oninput=()=>{const v=Math.round(+$('screen').value);if(!(v>=480&&v<=4320))return;H=v;try{localStorage.setItem(SCREEN,v)}catch(e){}
 if(src)fromCs(src);else show();tiles.forEach(t=>t.st=proSt(t.p));press()};
 $('screen').onchange=()=>$('screen').value=H;
@@ -5700,6 +5748,7 @@ if(app=='home'){document.documentElement.classList.add('at-home');try{if(session
 if(app!='home'){
 page='<style>html body>#kt-back#kt-back{display:flex!important}#kt-back{align-items:center;justify-content:center;position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:60;width:48px;height:48px;border-radius:50%;background:#e0308c;color:#fff;font:700 22px Outfit,system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.25);view-transition-name:kt-back;transition:translate .15s,scale .1s}#kt-back:hover{translate:-3px 0}#kt-back:active{scale:.94}html body{padding-bottom:66px}</style>'+page
 +'<a id="kt-back" href="'+(app=='tierlist'&&(q.has('list')||h.has('t'))?'?app=tierlist#in':location.pathname.replace(/"/g,'%22'))+'" aria-label="Back"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>';
+page+='<scr'+'ipt>document.getElementById("kt-back")?.addEventListener("click",e=>{const n=window.navigation,p=n&&n.entries()[n.currentEntry.index-1];if(p&&!e.button&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&p.url.split("#")[0]===e.currentTarget.href.split("#")[0]){e.preventDefault();history.back()}})</scr'+'ipt>';
 // Added after the app's own code has run. The app files themselves are not changed.
 page+='<scr'+'ipt>(()=>{'
 +(app=='tierlist'?'':'')
@@ -5809,10 +5858,12 @@ html.calm button,html.calm a{translate:none!important;scale:none!important}html.
 page+='<scr'+'ipt>('+function(){
 const KEY='kontra-cases-theme',root=document.documentElement;
 const read=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}};
-const apply=t=>{if(t!='light'&&t!='dark')t=null;if(t)root.dataset.theme=t;else delete root.dataset.theme;
+/* OLED is Dark with black surfaces: the pages' dark rules apply, then the colours below go over them. */
+const apply=t=>{const oled=t=='oled';if(oled)t='dark';root.toggleAttribute('data-oled',oled);if(t!='light'&&t!='dark')t=null;if(t)root.dataset.theme=t;else delete root.dataset.theme;
 const swap=list=>{for(const r of list){if(r.media){const was=r.ktm||(r.ktm=r.media.mediaText),m=was.match(/prefers-color-scheme:\s*(dark|light)/);if(m)r.media.mediaText=t?(m[1]==t?'all':'not all'):was}if(r.cssRules)swap(r.cssRules)}};
 for(const s of document.styleSheets){try{swap(s.cssRules)}catch(e){}}
 for(const s of document.querySelectorAll('source[media]')){const was=s.dataset.ktm||(s.dataset.ktm=s.media),m=was.match(/prefers-color-scheme:\s*(dark|light)/);if(m)s.media=t?(m[1]==t?'all':'not all'):was}};
+const look=document.createElement('style');look.textContent='html:root[data-oled]{--bg:#000;--panel:#0a0a0d;--key:#16161c;--edge:#272730;--deck:#000;color-scheme:dark}html[data-oled] #pros canvas,html[data-oled] #xhpic{background:#000!important}';document.head.append(look);
 apply(read());window.kontraTheme=apply;
 }+')()</scr'+'ipt>';
 /* Share button on every app except the Tierlist, which has its own. */
@@ -5869,35 +5920,40 @@ html body>:is(#kt-dlg,#kt-bugdlg):is(#kt-dlg,#kt-bugdlg)[open]{display:block!imp
 :is(#kt-dlg,#kt-bugdlg) :focus-visible{outline:3px solid #e0308c;outline-offset:1px}:is(#kt-dlg,#kt-bugdlg) button:active{transform:scale(.95)}
 @media(hover:hover){:is(#kt-dlg,#kt-bugdlg) button:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 4px 12px #0003}}
 :is(#kt-dlg,#kt-bugdlg) output{display:block;margin-top:8px;font-size:13px;color:var(--mute)}#kt-dlg output:empty{display:none}
-html body>#kt-bug#kt-bug{right:66px}#kt-bugdlg p{margin:0 0 14px}#kt-bugdlg a{flex:1;display:flex;align-items:center;justify-content:center;height:42px;border-radius:14px;background:#e0308c;color:#fff;text-decoration:none}</style>`;
+html body>#kt-bug#kt-bug{right:66px}#kt-bugdlg p{margin:0 0 14px}#kt-bugdlg textarea{box-sizing:border-box;width:100%;margin-bottom:8px;padding:10px 12px;border-radius:14px;border:1px solid var(--edge);background:var(--key);color:var(--ink);font:16px Outfit,system-ui,sans-serif;resize:vertical}#kt-bugdlg a{flex:1;display:flex;align-items:center;justify-content:center;height:42px;border-radius:14px;background:#e0308c;color:#fff;text-decoration:none}</style>`;
 page+='<scr'+'ipt>('+function(){
 const root=document.documentElement,b=document.createElement('button'),d=document.createElement('dialog');
 b.id='kt-set';b.type='button';b.setAttribute('aria-label','Settings');
 b.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
 d.id='kt-dlg';d.setAttribute('aria-label','Settings');
 const btn=(k,t)=>'<button type="button" data-k="'+k+'">'+t+'</button>';
-d.innerHTML='<div><h2>Settings</h2><h3>Theme</h3><div class="r">'+btn('auto','Auto')+btn('light','Light')+btn('dark','Dark')+'</div><h3>Animations</h3><div class="r">'+btn('on','On')+btn('off','Off')+'</div><h3>Roblox Plus</h3><div class="r">'+btn('yes','Yes')+btn('no','No')+'</div><small>10% off Kredit costs, Plus badges, 3 free fuses once</small><h3>Your name</h3><div class="r">'+btn('name','Change name')+'</div><h3>All saved data</h3><div class="r">'+btn('save','<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:5px"><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/><path d="M12 3v12M7 10l5 5 5-5"/></svg>Back up')+btn('load','<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:5px"><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/><path d="M12 15V3M7 8l5-5 5 5"/></svg>Restore')+btn('reset','Reset')+'</div><output></output><input type="file" accept=".json,application/json" hidden></div>';
+d.innerHTML='<div><h2>Settings</h2><h3>Theme</h3><div class="r">'+btn('auto','Auto')+btn('light','Light')+btn('dark','Dark')+btn('oled','OLED')+'</div><h3>Animations</h3><div class="r">'+btn('on','On')+btn('off','Off')+'</div><h3>Roblox Plus</h3><div class="r">'+btn('yes','Yes')+btn('no','No')+'</div><small>10% off Kredit costs, Plus badges, 3 free fuses once</small><h3>Your name</h3><div class="r">'+btn('name','Change name')+'</div><h3>All saved data</h3><div class="r">'+btn('save','<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:5px"><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/><path d="M12 3v12M7 10l5 5 5-5"/></svg>Back up')+btn('load','<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:5px"><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/><path d="M12 15V3M7 8l5-5 5 5"/></svg>Restore')+btn('reset','Reset')+'</div><output></output><input type="file" accept=".json,application/json" hidden></div>';
 document.body.append(b,d);
 /* Bug report (owner). Discord can only link straight to a person by numeric user ID: put it in ID when known. */
 {const NAME='suhxll',ID='',bug=document.createElement('button'),box=document.createElement('dialog');
 bug.id='kt-bug';bug.type='button';bug.setAttribute('aria-label','Report a bug');
 bug.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="8" y="7" width="8" height="13" rx="4"/><path d="M9 7a3 3 0 0 1 6 0M12 11v9M8 11 4 8M16 11l4-3M8 14H3M16 14h5M8 17l-4 3M16 17l4 3"/></svg>';
 box.id='kt-bugdlg';box.setAttribute('aria-label','Report a bug');
-box.innerHTML='<div><h2>Report a bug</h2><p>DM <b>'+NAME+'</b> on Discord</p><div class="r"><button type="button">Copy username</button><a target="_blank" rel="noopener" href="https://discord.com/'+(ID?'users/'+ID:'channels/@me')+'">Open Discord</a></div></div>';
+const fill=()=>{box.innerHTML='<div><h2>Report a bug</h2>'+(window.ktLog?'<textarea rows="4" maxlength="2000" placeholder="What went wrong?" aria-label="What went wrong?"></textarea><div class="r"><button type="button" data-k="send">Send</button></div><h3></h3>':'')+'<p>'+(window.ktLog?'Or DM':'DM')+' <b>'+NAME+'</b> on Discord</p><div class="r"><button type="button" data-k="copy">Copy username</button><a target="_blank" rel="noopener" href="https://discord.com/'+(ID?'users/'+ID:'channels/@me')+'">Open Discord</a></div></div>';
+const c=box.querySelector('[data-k=copy]'),copy=()=>navigator.clipboard?.writeText(NAME).then(()=>c.textContent='Copied',()=>{});
+c.onclick=copy;box.querySelector('a').onclick=copy;
+const send=box.querySelector('[data-k=send]'),text=box.querySelector('textarea');if(!send)return;
+send.onclick=()=>{const said=text.value.trim();if(!said){text.focus();return}send.disabled=true;send.textContent='Sending';
+let name='';try{name=localStorage.getItem('kontraName')||''}catch(e){}
+fetch(window.ktLog,{method:'POST',mode:'no-cors',body:JSON.stringify({type:'bug',name,text:said,device:matchMedia('(pointer:coarse)').matches?'Phone or tablet':'Computer'})}).then(()=>{send.textContent='Sent';text.value=''},()=>{send.disabled=false;send.textContent='Not sent, try again'})}};
 document.body.append(bug,box);
-const c=box.querySelector('button'),copy=()=>navigator.clipboard?.writeText(NAME).then(()=>c.textContent='Copied',()=>{});
-bug.onclick=()=>{c.textContent='Copy username';box.showModal()};c.onclick=copy;box.querySelector('a').onclick=copy;
+bug.onclick=()=>{const old=box.querySelector('textarea')?.value;fill();if(old)box.querySelector('textarea').value=old;box.showModal()};
 box.onclick=e=>{const r=box.getBoundingClientRect();if(e.target==box&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))box.close()}}
 const q=k=>d.querySelector('[data-k='+k+']'),[file]=d.querySelectorAll('input'),out=d.querySelector('output'),calm=()=>root.classList.contains('calm'),start=calm();
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
 const mine=k=>/^kontra|^(bindPlanner|savedCmds|tourSeen|tourBefore|kbSize|mouseType)$/.test(k);
 const all=()=>{const o={};try{for(const k of Object.keys(localStorage))if(mine(k))o[k]=localStorage.getItem(k)}catch(e){}return o};
-const theme=()=>{let t;try{t=JSON.parse(get('kontra-cases-theme'))}catch(e){}return t=='light'||t=='dark'?t:'auto'};
-const mark=()=>{for(const k of['auto','light','dark'])q(k).setAttribute('aria-pressed',theme()==k);q('on').setAttribute('aria-pressed',!calm());q('off').setAttribute('aria-pressed',calm());q('yes').setAttribute('aria-pressed',get('kontra-plus')=='yes');q('no').setAttribute('aria-pressed',get('kontra-plus')=='no')};
+const theme=()=>{let t;try{t=JSON.parse(get('kontra-cases-theme'))}catch(e){}return t=='light'||t=='dark'||t=='oled'?t:'auto'};
+const mark=()=>{for(const k of['auto','light','dark','oled'])q(k).setAttribute('aria-pressed',theme()==k);q('on').setAttribute('aria-pressed',!calm());q('off').setAttribute('aria-pressed',calm());q('yes').setAttribute('aria-pressed',get('kontra-plus')=='yes');q('no').setAttribute('aria-pressed',get('kontra-plus')=='no')};
 let armed;const disarm=()=>{clearTimeout(armed);q('reset').textContent='Reset';q('reset').classList.remove('sure')};
 b.onclick=()=>{out.textContent='';disarm();mark();d.showModal()};
 d.onclick=e=>{if(e.target==d&&[d.getBoundingClientRect()].some(r=>e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))return d.close();const k=e.target.closest('[data-k]')?.dataset.k;if(!k)return;
-if(k=='auto'||k=='light'||k=='dark'){set('kontra-cases-theme',k=='auto'?null:JSON.stringify(k));window.kontraTheme(k)}
+if(k=='auto'||k=='light'||k=='dark'||k=='oled'){set('kontra-cases-theme',k=='auto'?null:JSON.stringify(k));window.kontraTheme(k)}
 else if(k=='on'||k=='off'){root.classList.toggle('calm',k=='off');set('kontraMotion',k)}
 else if(k=='name'){d.close();window.kontraAsk()}
 else if(k=='yes'||k=='no')window.kontraPlus(k);
@@ -5939,6 +5995,22 @@ d.onkeydown=e=>{e.stopPropagation();if(e.key=='Enter'&&e.target.tagName=='INPUT'
 d.onclose=()=>set('kontra-asked',1);
 window.kontraAsk=()=>{r.value=get('kontra-roblox')??get('kontra-help-user')??'';c.value=get('kontra-discord')??get('kontraName')??'';d.showModal()};
 if(!get('kontra-asked')&&!/[?&]list=|#t=/.test(location.href))window.kontraAsk();
+}+')()</scr'+'ipt>';
+/* Visits: one row per page view. Paste the web app address into VISITS (see visits.gs). */
+page+='<scr'+'ipt>('+function(){
+const VISITS='https://script.google.com/macros/s/AKfycbxMj2LOfrlrB8N2izyQOuPhnCtCs_ZWhtk5CyTIbNaX5pt1IZ1StinddMqcpUb1tqVnhA/exec';
+window.ktLog=VISITS;
+if(!VISITS||!/\.github\.io$/.test(location.hostname))return;
+const get=(s,k)=>{try{return window[s].getItem(k)}catch(e){return null}},set=(s,k,v)=>{try{window[s].setItem(k,v)}catch(e){}};
+const id=(s,k)=>{let v=get(s,k);if(!v){v=Math.random().toString(36).slice(2,10);set(s,k,v)}return v};
+const first=!get('sessionStorage','kontra-visit'),visitor=id('localStorage','kontra-visitor'),visit=id('sessionStorage','kontra-visit');
+let from='';if(first){from='Direct';try{const h=new URL(document.referrer).hostname;if(h!=location.hostname)from=h}catch(e){}}
+const page=new URLSearchParams(location.search).get('app')||(/[?&]list=|#t=/.test(location.href)?'tierlist':/#o=/.test(location.hash)?'cases':'home');
+const device=!matchMedia('(pointer:coarse)').matches?'Computer':Math.min(screen.width,screen.height)<600?'Phone':'Tablet';
+let sent=false;
+const send=()=>{if(sent)return;sent=true;fetch(VISITS,{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({name:get('localStorage','kontraName'),page,device,from,visitor,visit})}).catch(()=>{})};
+if(get('localStorage','kontra-asked'))send();
+else{const t=setInterval(()=>{if(get('localStorage','kontra-asked')){clearInterval(t);send()}},1000);addEventListener('pagehide',send)}
 }+')()</scr'+'ipt>';
 document.querySelector('title').remove();
 /* Outfit (SIL Open Font License) is stored here so titles do not swap fonts on reload. */
